@@ -158,8 +158,12 @@ int SDL_SYS_JoystickInit(void)
 	SifExecModuleBuffer(sio2man_irx, size_sio2man_irx, 0, NULL, &ret);
 	if (ret < 0)
 	{
+		// El_isra: here I castrate error handling because I need my own SIO2MAN
+		// SDL Should not be in charge of handling the IRX modules IMO
+#if 0
 		SDL_SetError("Failed to load SIO2MAN");
 		return 0;
+#endif
 	}
 
 	SifExecModuleBuffer(padman_irx, size_padman_irx, 0, NULL, &ret);
